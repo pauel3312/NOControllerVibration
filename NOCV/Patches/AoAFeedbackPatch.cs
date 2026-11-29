@@ -23,7 +23,7 @@ public class AoAFeedbackPatch : VibChannelUser<AoAFeedbackPatch>
         if (aircraft.pilots.FirstOrDefault(p => p.GetCurrentState() == "player controlled")?
                 .playerState.collective ?? false)
         {
-            var airspeed = aircraft.cockpit.rb.velocity -
+            var airspeed = aircraft.cockpit.rb.linearVelocity -
                            NetworkSceneSingleton<LevelInfo>.i.GetWind(aircraft.cockpit.xform.GlobalPosition());
             var incomingAirspeed = aircraft.cockpit.xform.InverseTransformDirection(airspeed);
             var aoaDegrees = Mathf.Atan2(incomingAirspeed.y, incomingAirspeed.z) * 57.295780181884766;

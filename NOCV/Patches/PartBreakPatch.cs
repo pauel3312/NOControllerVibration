@@ -9,21 +9,21 @@ namespace NOCV.Patches;
 /// <summary>
 /// Adds vibrations when stuff breaks.
 /// </summary>
-[HarmonyPatch(typeof(Unit))]
-public class DetachPartPatch: VibChannelUser<DetachPartPatch>
+[HarmonyPatch(typeof(UnitPart))]
+public class PartBreakPatch: VibChannelUser<PartBreakPatch>
 {
     /// <summary>
     /// Adds vibration to detach part.
     /// </summary>
     /// <param name="__instance"></param>
-    /// <param name="partID"></param>
     /// <param name="velocity"></param>
     /// <param name="relativePos"></param>
     [HarmonyPrefix]
-    [HarmonyPatch(nameof(Unit.DetachPart))]
-    public static void DetachPartPrefix(Unit? __instance, byte partID, Vector3 velocity, Vector3 relativePos)
+    [HarmonyPatch(nameof(UnitPart.Break))]
+    // ReSharper disable once InconsistentNaming
+    public static void DetachPartPrefix(UnitPart? __instance, Vector3 velocity, Vector3 relativePos)
     {
-        if (!(__instance.GetPlayer()?.IsLocalPlayer ?? false)) return;
+        if (!(__instance?.parentUnit.GetPlayer()?.IsLocalPlayer ?? false) || __instance.attachInfo.Valid || __instance.attachInfo.Detached) return;
         Channel!.SetVibration(0f, PluginConfig.DetachPartVibrationValue.Value, PluginConfig.DetachPartVibrationDuration.Value);
     }
 }

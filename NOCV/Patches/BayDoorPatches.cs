@@ -26,7 +26,7 @@ public class BayDoorPatches: VibChannelUser<BayDoorPatches>
     /// <returns></returns>
     [HarmonyTranspiler]
     [HarmonyPriority(Priority.First)]
-    [HarmonyPatch(typeof(BayDoor), nameof(BayDoor.Update))]
+    [HarmonyPatch(typeof(BayDoor), nameof(BayDoor.FixedUpdate))]
     public static IEnumerable<CodeInstruction> UpdateTranspiler(IEnumerable<CodeInstruction> instructions)
     {
         var playMethod = AccessTools.Method(typeof(AudioSource), nameof(AudioSource.Play));
