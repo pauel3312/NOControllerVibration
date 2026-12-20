@@ -53,7 +53,7 @@ public static class PluginConfig
     private const float DefaultGunFiringAmount = 1f;
     
     internal static ConfigEntry<bool> GunVibrationToggleFrame = null!;
-    private const bool DefaultGunVibrationToggleFrame = true;
+    private const bool DefaultGunVibrationToggleFrame = false;
     
     internal static ConfigEntry<float> MissileFiringAmount = null!;
     private const float DefaultMissileFiringAmount = 0.5f;
